@@ -1,0 +1,15 @@
+<nav>
+    <strong>CookSmart</strong> |
+    <a href="{% url 'home' %}">Home</a>
+    
+    {% if user.is_authenticated %}
+        <span>Chef {{ user.username }}</span>
+        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Register</a>
+    {% endif %}
+</nav>

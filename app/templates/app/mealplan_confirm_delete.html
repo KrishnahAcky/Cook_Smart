@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 40px auto; padding: 20px; border: 1px solid #eee; border-radius: 8px; text-align: center;">
+    <h2>Remove from Meal Plan?</h2>
+    <p>Are you sure you want to remove <strong>{{ object.recipe.title }}</strong> scheduled for {{ object.date }}?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-right: 10px;">
+            Yes, Remove it
+        </button>
+        <a href="{% url 'dashboard' %}" style="text-decoration: none; color: #7f8c8d;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

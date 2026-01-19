@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 40px auto; padding: 25px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); background: #fff;">
+    <h2 style="color: #2c3e50; text-align: center;">Login to CookSmart</h2>
+    <p style="text-align: center; color: #7f8c8d;">Welcome back! Ready to cook something new?</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div style="color: #e74c3c; background: #fdf2f2; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 0.9em; text-align: center;">
+                Your username and password didn't match. Please try again.
+            </div>
+        {% endif %}
+
+        <div style="margin-bottom: 15px;">
+            <label for="id_username" style="display: block; font-weight: bold; margin-bottom: 5px;">Username:</label>
+            <input type="text" name="username" id="id_username" required 
+                   style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="id_password" style="display: block; font-weight: bold; margin-bottom: 5px;">Password:</label>
+            <input type="password" name="password" id="id_password" required 
+                   style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <button type="submit" style="width: 100%; background: #34495e; color: white; border: none; padding: 12px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 1em;">
+            Login
+        </button>
+    </form>
+
+    <div style="margin-top: 20px; text-align: center; border-top: 1px solid #eee; padding-top: 15px;">
+        <p>New cook? <a href="{% url 'signup' %}" style="color: #27ae60; text-decoration: none; font-weight: bold;">Create an account</a></p>
+    </div>
+</div>
+
+
+{% endblock %}

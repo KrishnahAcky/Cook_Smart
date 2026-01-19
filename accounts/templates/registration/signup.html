@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 40px auto; padding: 25px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+    <h2 style="color: #2c3e50; text-align: center;">Join CookSmart</h2>
+    <p style="text-align: center; color: #7f8c8d;">Create an account to start meal planning.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div style="color: #e74c3c; background: #fdf2f2; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 0.9em;">
+                Please correct the errors below.
+            </div>
+        {% endif %}
+
+        <div style="margin-bottom: 15px;">
+            <label for="id_username" style="display: block; font-weight: bold; margin-bottom: 5px;">Username:</label>
+            <input type="text" name="username" id="id_username" required 
+                   style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            {% if form.username.errors %}
+                <small style="color: #e74c3c;">{{ form.username.errors.0 }}</small>
+            {% endif %}
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="id_password1" style="display: block; font-weight: bold; margin-bottom: 5px;">Password:</label>
+            <input type="password" name="password1" id="id_password1" required 
+                   style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            <small style="color: #888;">Use a mix of letters and numbers.</small>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="id_password2" style="display: block; font-weight: bold; margin-bottom: 5px;">Confirm Password:</label>
+            <input type="password" name="password2" id="id_password2" required 
+                   style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <button type="submit" style="width: 100%; background: #27ae60; color: white; border: none; padding: 12px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 1em;">
+            Create Account
+        </button>
+    </form>
+
+    <div style="margin-top: 20px; text-align: center; border-top: 1px solid #eee; padding-top: 15px;">
+        <p>Already have an account? <a href="{% url 'login' %}" style="color: #2980b9; text-decoration: none;">Login here</a></p>
+    </div>
+</div>
+{% endblock %}

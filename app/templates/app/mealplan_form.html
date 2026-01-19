@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 40px auto; padding: 30px; background: white; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+    
+    <h2 style="margin-top: 0; color: #2c3e50;">
+        {% if object %} ✏️ Reschedule Meal {% else %} 📅 Schedule a Meal {% endif %}
+    </h2>
+    <p style="color: #7f8c8d; font-size: 0.9em; margin-bottom: 25px;">
+        {% if object %}
+            Adjust the date and time for <strong>{{ object.recipe.title }}</strong>.
+        {% else %}
+            Plan ahead and save this recipe to your weekly calendar.
+        {% endif %}
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {% if not object %}
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-weight: bold; margin-bottom: 8px;">Selected Recipe:</label>
+            <div style="padding: 10px; background: #f8f9fa; border-radius: 4px; border: 1px solid #ddd;">
+                {{ form.recipe }}
+            </div>
+        </div>
+        {% endif %}
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-weight: bold; margin-bottom: 8px;">Date:</label>
+            <input type="date" name="date" required 
+                   value="{{ form.date.value|date:'Y-m-d' }}" 
+                   style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; font-weight: bold; margin-bottom: 8px;">Meal Time:</label>
+            <div style="width: 100%;">
+                {{ form.mealtime }}
+            </div>
+            <style>
+                /* Helper to make the auto-generated Django select look better */
+                select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+            </style>
+        </div>
+
+        <button type="submit" style="background: #27ae60; color: white; border: none; padding: 12px; cursor: pointer; border-radius: 6px; width: 100%; font-size: 1.1em; font-weight: bold; transition: background 0.3s;">
+            {% if object %} Save Changes {% else %} Add to My Plan {% endif %}
+        </button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="{% if object %}{% url 'dashboard' %}{% else %}{% url 'home' %}{% endif %}" style="color: #95a5a6; text-decoration: none; font-size: 0.9em;">← Cancel and Go Back</a>
+    </div>
+</div>
+{% endblock %}

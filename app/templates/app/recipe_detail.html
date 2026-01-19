@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %} {% block content %}
+<div class="recipe-container" style="max-width: 1000px; margin: auto; padding: 20px;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{% url 'home' %}" style="text-decoration: none; color: #34495e; font-weight: 500;">← Back to Home</a>
+        
+        {% if user.is_authenticated %}
+            <div style="display: flex; gap: 10px;">
+                <a href="{% url 'add_meal_plan' %}?recipe_id={{ recipe.id }}" 
+                   style="background: #2980b9; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; font-size: 0.9em; font-weight: bold;">
+                    📅 Schedule Meal
+                </a>
+                
+                <button style="background: #e74c3c; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                    ❤️ Save to Favorites
+                </button>
+            </div>
+        {% endif %}
+    </div>
+    
+    <header style="border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+        <h1 style="margin: 0; color: #2c3e50; font-size: 2.5rem;">{{ recipe.title }}</h1>
+        <p style="color: #7f8c8d; margin: 10px 0; font-size: 1rem;">
+            <span style="background: #ecf0f1; padding: 4px 10px; border-radius: 4px; color: #2c3e50;">{{ recipe.cuisine.name }}</span> • 
+            <span style="background: #ecf0f1; padding: 4px 10px; border-radius: 4px; color: #2c3e50;">{{ recipe.category.name }}</span> • 
+            <strong>Time:</strong> {{ recipe.cooking_time }} mins • 
+            <strong>Level:</strong> {{ recipe.difficulty }}
+        </p>
+    </header>
+    
+    <div style="margin-bottom: 30px;">
+        {% if recipe.image %}
+            <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}" 
+                 style="width: 100%; max-height: 500px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        {% else %}
+            <div style="width: 100%; height: 300px; background: #e0e0e0; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #7f8c8d;">
+                <p>📷 No image available for this recipe</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px;">
+        
+        <aside style="background: #ffffff; padding: 25px; border-radius: 10px; border: 1px solid #eee; height: fit-content;">
+            <h3 style="border-bottom: 3px solid #27ae60; display: inline-block; margin-top: 0; padding-bottom: 5px; color: #2c3e50;">Ingredients</h3>
+            <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                {% for item in ingredients %}
+                    <li style="padding: 12px 0; border-bottom: 1px solid #f9f9f9;">
+                        <span style="font-weight: bold; color: #2c3e50;">{{ item.name }}</span> 
+                        <span style="color: #7f8c8d; float: right;">{{ item.quantity }}</span>
+                        
+                        {% if item.substitution %}
+                            <div style="margin-top: 8px; font-size: 0.85em; background: #e8f4fd; color: #2980b9; padding: 8px; border-radius: 6px; border-left: 3px solid #2980b9;">
+                                💡 <strong>Swap:</strong> {{ item.substitution }}
+                            </div>
+                        {% endif %}
+                    </li>
+                {% empty %}
+                    <li style="color: #95a5a6; font-style: italic;">{{ recipe.ingredients_summary }}</li>
+                {% endfor %}
+            </ul>
+        </aside>
+
+        <main>
+            <h3 style="margin-top: 0; color: #2c3e50; font-size: 1.5rem;">Cooking Instructions</h3>
+            <div style="line-height: 1.8; color: #444; font-size: 1.1rem; white-space: pre-wrap; background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #eee;">
+                {{ recipe.instructions }}
+            </div>
+
+            {% if recipe.safety_tips %}
+                <div style="background-color: #fff5f5; border-left: 5px solid #e74c3c; padding: 25px; margin-top: 35px; border-radius: 8px;">
+                    <strong style="color: #c0392b; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 1.1rem;">
+                        🛡️ Food Safety & Prep Tip
+                    </strong>
+                    <p style="margin: 0; color: #63171b; font-size: 1rem; line-height: 1.5;">{{ recipe.safety_tips }}</p>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</div>
+{% endblock %}
